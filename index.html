@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -44,153 +43,8 @@
             background-color: var(--bg);
         }
 
-        /* Left Fixed Dark Forest-Green Sidebar */
-        .sidebar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            bottom: 0;
-            width: 276px;
-            background-color: var(--sidebar-bg);
-            color: var(--sidebar-text);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 26px 20px;
-            border-right: 1px solid var(--sidebar-border);
-            overflow-y: auto;
-            z-index: 100;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid var(--sidebar-border);
-        }
-
-        .brand-icon {
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
-            background: #21404b;
-            color: var(--mint);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.25rem;
-            font-weight: 700;
-            flex-shrink: 0;
-        }
-
-        .brand strong {
-            display: block;
-            font-size: 1rem;
-            color: #ffffff;
-            letter-spacing: 0.01em;
-        }
-
-        .brand small {
-            display: block;
-            font-size: 0.78rem;
-            color: var(--sidebar-muted);
-            margin-top: 2px;
-        }
-
-        .sidebar nav {
-            margin: 22px 0 auto 0;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .nav-label {
-            font-size: 0.7rem;
-            font-weight: 700;
-            letter-spacing: 0.09em;
-            color: var(--sidebar-muted);
-            padding: 0 10px 8px 10px;
-            text-transform: uppercase;
-        }
-
-        .sidebar nav a {
-            display: block;
-            padding: 9px 12px;
-            border-radius: 7px;
-            color: var(--sidebar-text);
-            text-decoration: none;
-            font-size: 0.88rem;
-            font-weight: 500;
-            transition: background-color 0.16s ease, color 0.16s ease;
-            border-left: 3px solid transparent;
-        }
-
-        .sidebar nav a:hover,
-        .sidebar nav a.active {
-            background-color: var(--sidebar-hover);
-            color: var(--mint);
-            border-left-color: var(--mint);
-        }
-
-        .sidebar-bottom {
-            margin-top: 24px;
-            padding: 14px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid var(--sidebar-border);
-            border-radius: 9px;
-            font-size: 0.8rem;
-        }
-
-        .sidebar-bottom strong {
-            display: block;
-            color: var(--mint);
-            font-size: 0.84rem;
-            margin-bottom: 4px;
-        }
-
-        .sidebar-bottom p {
-            margin: 0 0 10px 0;
-            color: var(--sidebar-muted);
-            line-height: 1.5;
-        }
-
-        .sidebar-bottom a {
-            color: #ffffff;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.8rem;
-        }
-
-        .sidebar-bottom a:hover {
-            color: var(--mint);
-            text-decoration: underline;
-        }
-
-        /* Mobile Top Bar */
-        .mobilebar {
-            display: none;
-            position: sticky;
-            top: 0;
-            z-index: 90;
-            background: var(--sidebar-bg);
-            color: #ffffff;
-            padding: 12px 18px;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid var(--sidebar-border);
-        }
-
-        .mobilebar a {
-            color: var(--mint);
-            text-decoration: none;
-            font-size: 0.85rem;
-            font-weight: 600;
-        }
-
-        /* Right Main Content Column */
+        /* Main Content Column */
         main {
-            margin-left: 276px;
             min-height: 100vh;
         }
 
@@ -516,15 +370,6 @@
 
         /* Responsive & Print */
         @media (max-width: 960px) {
-            .sidebar {
-                display: none;
-            }
-            .mobilebar {
-                display: flex;
-            }
-            main {
-                margin-left: 0;
-            }
             .content {
                 padding: 24px 16px 48px 16px;
             }
@@ -534,12 +379,6 @@
         }
 
         @media print {
-            .sidebar, .mobilebar {
-                display: none !important;
-            }
-            main {
-                margin-left: 0 !important;
-            }
             body {
                 background: #ffffff;
             }
@@ -552,38 +391,6 @@
     </style>
 </head>
 <body>
-
-<aside class="sidebar">
-    <div>
-        <div class="brand">
-            <div class="brand-icon">⌁</div>
-            <div>
-                <strong>OS Final Project</strong>
-                <small>Group 11 · OpenStack &amp; Linux</small>
-            </div>
-        </div>
-        <nav aria-label="Report sections">
-            <span class="nav-label">PROJECT REPORT</span>
-            <a href="#overview" class="active">01 &nbsp; Overview &amp; KPIs</a>
-            <a href="#task4-1">02 &nbsp; Sessionization (Task 4.1)</a>
-            <a href="#task4-2">03 &nbsp; Root Cause (Task 4.2)</a>
-            <a href="#task4-3">04 &nbsp; ML Benchmark (Task 4.3)</a>
-            <a href="#week3-analysis">05 &nbsp; Week 3 Linux Analysis</a>
-            <a href="#synthesis">06 &nbsp; Week 4 Synthesis</a>
-            <a href="#team">07 &nbsp; Team Division</a>
-        </nav>
-    </div>
-    <div class="sidebar-bottom">
-        <strong>Topic 1 · 第11組</strong>
-        <p>Anomaly Detection, Fault-Injection Correlation &amp; Root Cause Analysis across OpenStack and Linux system logs.</p>
-        <a href="#overview">Back to top ↑</a>
-    </div>
-</aside>
-
-<div class="mobilebar">
-    <strong>OS Final Project · Group 11</strong>
-    <a href="#team">Team Division ↓</a>
-</div>
 
 <main>
     <div class="content">
@@ -967,43 +774,6 @@
 
     </div>
 </main>
-
-<script>
-    (function () {
-        const navLinks = Array.from(document.querySelectorAll('.sidebar nav a'));
-        const sections = navLinks
-            .map(link => document.querySelector(link.getAttribute('href')))
-            .filter(Boolean);
-
-        function setActiveLink(id) {
-            navLinks.forEach(link => {
-                link.classList.toggle('active', link.getAttribute('href') === '#' + id);
-            });
-        }
-
-        navLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                const targetId = link.getAttribute('href').slice(1);
-                setActiveLink(targetId);
-            });
-        });
-
-        if ('IntersectionObserver' in window) {
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        setActiveLink(entry.target.id);
-                    }
-                });
-            }, {
-                rootMargin: '-18% 0px -65% 0px',
-                threshold: 0
-            });
-
-            sections.forEach(sec => observer.observe(sec));
-        }
-    })();
-</script>
 
 </body>
 </html>
