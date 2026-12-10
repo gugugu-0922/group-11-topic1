@@ -1001,21 +1001,79 @@
                 </table>
             </div>
         </section>
-<!-- 1. 搜 id="team" 會定位到這裡 -->
-        <section class="report-section" id="team">
-            <div class="section-kicker">08 / TEAM DIVISION</div>
-            ...（組員分工表格）...
-        </section> <!-- 2. Team Division 結束的 </section> -->
+<section class="report-section" id="references-code">
+            <div class="section-kicker">09 / REFERENCES &amp; SOURCE CODE</div>
+            <h2>References &amp; Reproducible Code</h2>
+            <p>
+                All data ingestion pipelines, log parsing scripts, statistical aggregations, and visualization routines used throughout this study are hosted alongside this report in the same root directory, accompanied by the benchmark datasets and academic literature below.
+            </p>
 
-        <!-- ▼▼▼ 3. 把整段 09 References & Code 貼在這裡 ▼▼▼ -->
-        <section class="report-section" id="references-code">
-            ...
+            <h3 style="margin: 22px 0 12px 0; font-size: 1.08rem; color: var(--primary);">1. Source Code &amp; Analysis Scripts</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 24px;">
+                <div style="background: #f8fbfa; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <div style="font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em; color: var(--accent); text-transform: uppercase; margin-bottom: 4px;">Week 1 Pipeline</div>
+                        <h4 style="margin: 0 0 8px 0; font-size: 1.02rem; color: var(--primary);"><code>week1.py</code> — Ingestion &amp; Schema Check</h4>
+                        <p style="margin: 0 0 14px 0; font-size: 0.9rem; color: var(--text);">
+                            Automates retrieval of OpenStack log samples, extracts structured fields via regular expressions, parses VM <code>InstanceId</code> identifiers, verifies sampling spans and missing values, and exports <code>week1_parsed_preview.csv</code>.
+                        </p>
+                    </div>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <a href="./week1.py" target="_blank" style="display: inline-block; padding: 7px 14px; background: var(--primary); color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 0.85rem; font-weight: 600;">View Code &rarr;</a>
+                        <a href="./week1.py" download="week1.py" style="display: inline-block; padding: 7px 12px; background: #ffffff; color: var(--primary); border: 1px solid var(--border); text-decoration: none; border-radius: 6px; font-size: 0.85rem; font-weight: 600;">Download</a>
+                    </div>
+                </div>
+
+                <div style="background: #f8fbfa; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <div style="font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em; color: var(--accent); text-transform: uppercase; margin-bottom: 4px;">Week 2 Pipeline</div>
+                        <h4 style="margin: 0 0 8px 0; font-size: 1.02rem; color: var(--primary);"><code>week2.py</code> — Parsing &amp; Exploratory Plots</h4>
+                        <p style="margin: 0 0 14px 0; font-size: 0.9rem; color: var(--text);">
+                            Extracts and cleans 207,812 OpenStack log entries from <code>OpenStack.tar.gz</code>, masks dynamic runtime tokens into normalized templates, exports <code>openstack_cleaned.csv</code>, and generates component, timeline, and template distribution figures.
+                        </p>
+                    </div>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <a href="./week2.py" target="_blank" style="display: inline-block; padding: 7px 14px; background: var(--primary); color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 0.85rem; font-weight: 600;">View Code &rarr;</a>
+                        <a href="./week2.py" download="week2.py" style="display: inline-block; padding: 7px 12px; background: #ffffff; color: var(--primary); border: 1px solid var(--border); text-decoration: none; border-radius: 6px; font-size: 0.85rem; font-weight: 600;">Download</a>
+                    </div>
+                </div>
+
+                <div style="background: #f8fbfa; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <div style="font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em; color: var(--accent); text-transform: uppercase; margin-bottom: 4px;">Week 3 Pipeline</div>
+                        <h4 style="margin: 0 0 8px 0; font-size: 1.02rem; color: var(--primary);"><code>week3.py</code> — Linux Anomaly &amp; Sensitivity</h4>
+                        <p style="margin: 0 0 14px 0; font-size: 0.9rem; color: var(--text);">
+                            Aggregates structured Linux logs (<code>Linux_2k.log_structured.csv</code>) by hour, component, and event ID; isolates authentication failures (<code>E16</code>–<code>E18</code>); evaluates threshold sensitivity; and outputs five diagnostic charts and <code>summary.json</code>.
+                        </p>
+                    </div>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <a href="./week3.py" target="_blank" style="display: inline-block; padding: 7px 14px; background: var(--primary); color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 0.85rem; font-weight: 600;">View Code &rarr;</a>
+                        <a href="./week3.py" download="week3.py" style="display: inline-block; padding: 7px 12px; background: #ffffff; color: var(--primary); border: 1px solid var(--border); text-decoration: none; border-radius: 6px; font-size: 0.85rem; font-weight: 600;">Download</a>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="margin: 22px 0 12px 0; font-size: 1.08rem; color: var(--primary);">2. Datasets &amp; Academic References</h3>
+            <div style="background: #f8fbfa; border: 1px solid var(--border); border-radius: 8px; padding: 18px 22px; margin-bottom: 18px;">
+                <ol style="margin: 0; padding-left: 20px; font-size: 0.92rem; color: var(--text); line-height: 1.65;">
+                    <li style="margin-bottom: 10px;">
+                        <strong>Loghub System Log Repository (OpenStack &amp; Linux Datasets):</strong> LogPAI Team. <em>Loghub: A Large Collection of System Log Datasets for AI-driven Log Analytics</em>. Available at:
+                        <a href="https://github.com/logpai/loghub" target="_blank" rel="noopener noreferrer" style="color: var(--primary); font-weight: 600;">https://github.com/logpai/loghub</a>
+                        (OpenStack traces: <code>/OpenStack</code>; structured Linux sample: <code>/Linux/Linux_2k.log_structured.csv</code>).
+                    </li>
+                    <li style="margin-bottom: 10px;">
+                        <strong>Loghub Benchmark Paper:</strong> Zhu, J., He, S., He, P., Liu, J., &amp; Lyu, M. R. (2023). <em>Loghub: A Large Collection of System Log Datasets for AI-driven Log Analytics</em>. In <em>Proceedings of the 2023 IEEE 34th International Symposium on Software Reliability Engineering (ISSRE)</em>, pp. 355–366.
+                    </li>
+                    <li style="margin-bottom: 0;">
+                        <strong>Drain Log Parsing Algorithm:</strong> He, P., Zhu, J., Zheng, Z., &amp; Lyu, M. R. (2017). <em>Drain: An Online Log Parsing Approach with Fixed Depth Tree</em>. In <em>Proceedings of the 2017 IEEE International Conference on Web Services (ICWS)</em>, pp. 33–40.
+                    </li>
+                </ol>
+            </div>
+
+            <div class="callout">
+                <strong>Directory Structure:</strong> All script links (<code>./week1.py</code>, <code>./week2.py</code>, and <code>./week3.py</code>) resolve relative to the root directory containing <code>index.html</code>.
+            </div>
         </section>
-        <!-- ▲▲▲ 貼在這裡 ▲▲▲ -->
-
-    </main> <!-- 4. 全檔唯一的 </main> 就在正下方，緊接著就是 </body> 與 </html> -->
-</body>
-</html>
 </main>
 
 <script>
