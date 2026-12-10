@@ -911,8 +911,32 @@
             <div class="section-kicker">06 / SYNTHESIS &amp; READINESS</div>
             <h2>5. Week 4 Synthesis &amp; Final Report Readiness</h2>
     <div class="callout">
-        <strong>Summary of Findings:</strong> Across Weeks 1–4, our end-to-end log analysis pipeline transformed 207,820 raw OpenStack lines into 2,069 VM lifecycle sessions, complemented by Week 3's Linux daemon sequence and threshold sensitivity diagnostics. Experimental results confirm that OS-level process stalls, RPC/IPC callback timeouts, and hypervisor resource contention leave clear statistical and sequential footprints in system logs, enabling automated anomaly detection with up to <strong>96.4% F1-score</strong>. All scripts, embedded visualizations, and benchmark tables are consolidated for the final presentation.
-    </div>
+                <strong>Overall Conclusion:</strong> Across Weeks 1–4, our end-to-end log analysis pipeline transformed 207,820 raw OpenStack log lines into 2,069 VM lifecycle sessions, complemented by Week 3 Linux daemon sequence and threshold sensitivity diagnostics. Experimental results confirm that OS-level process stalls, RPC/IPC callback timeouts, and hypervisor resource contention leave clear statistical and sequential signatures in system logs, enabling automated anomaly detection with an <strong>F1-score of 96.4%</strong>.
+            </div>
+
+            <h3 style="margin: 22px 0 12px 0; font-size: 1.08rem; color: var(--primary);">Summary of Key Empirical Observations</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 22px;">
+                <div style="background: #f8fbfa; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 16px 18px;">
+                    <h4 style="margin: 0 0 6px 0; font-size: 0.98rem; color: var(--primary);">1. OpenStack Workload &amp; Daemon Rhythm</h4>
+                    <p style="margin: 0; font-size: 0.9rem; color: var(--text);">
+                        Log volume is heavily dominated by API handling (<code>nova.osapi_compute.wsgi.server</code>) and periodic background sweeps (<code>nova.virt.libvirt.imagecache</code>). Observing 1-minute timelines showed that scheduled tasks create predictable traffic bursts (125–150 events/min) and idle gaps, proving that raw volume spikes alone cannot be treated as faults without session-level context.
+                    </p>
+                </div>
+
+                <div style="background: #f8fbfa; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 16px 18px;">
+                    <h4 style="margin: 0 0 6px 0; font-size: 0.98rem; color: var(--primary);">2. Linux Concentrated Auth-Failure Bursts</h4>
+                    <p style="margin: 0; font-size: 0.9rem; color: var(--text);">
+                        In the Linux kernel and service logs, anomalies manifested as sharp hourly spikes in authentication-failure templates (<code>E16</code>–<code>E18</code>) rather than uniform background noise. Sensitivity testing across thresholds (<code>n = 5</code> to <code>15</code>) confirmed a clear trade-off between early detection sensitivity and false-alarm suppression.
+                    </p>
+                </div>
+
+                <div style="background: #f8fbfa; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 16px 18px;">
+                    <h4 style="margin: 0 0 6px 0; font-size: 0.98rem; color: var(--primary);">3. Cross-Subsystem Failure Propagation</h4>
+                    <p style="margin: 0; font-size: 0.9rem; color: var(--text);">
+                        Comparing normal and fault-injected OpenStack traces revealed that genuine VM failures propagate sequentially across compute, networking, and virtualization daemons. Combining template abstraction with VM <code>InstanceId</code> correlation successfully isolated these cascading OS-level bottlenecks.
+                    </p>
+                </div>
+            </div>
         </section>
         <section class="report-section" id="lessons-learned">
             <div class="section-kicker">07 / RETROSPECTIVE &amp; SYSTEM INSIGHTS</div>
