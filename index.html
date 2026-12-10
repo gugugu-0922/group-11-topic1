@@ -569,7 +569,8 @@
             <a href="#task4-3">04 &nbsp; ML Benchmark (Task 4.3)</a>
             <a href="#week3-analysis">05 &nbsp; Week 3 Linux Analysis</a>
             <a href="#synthesis">06 &nbsp; Week 4 Synthesis</a>
-            <a href="#team">07 &nbsp; Team Division</a>
+            <a href="#lessons-learned">07 &nbsp; What We Learned</a>
+            <a href="#team">08 &nbsp; Team Division</a>
         </nav>
     </div>
     <div class="sidebar-bottom">
@@ -912,9 +913,50 @@
         <strong>Summary of Findings:</strong> Across Weeks 1–4, our end-to-end log analysis pipeline transformed 207,820 raw OpenStack lines into 2,069 VM lifecycle sessions, complemented by Week 3's Linux daemon sequence and threshold sensitivity diagnostics. Experimental results confirm that OS-level process stalls, RPC/IPC callback timeouts, and hypervisor resource contention leave clear statistical and sequential footprints in system logs, enabling automated anomaly detection with up to <strong>96.4% F1-score</strong>. All scripts, embedded visualizations, and benchmark tables are consolidated for the final presentation.
     </div>
         </section>
+        <section class="report-section" id="lessons-learned">
+            <div class="section-kicker">07 / RETROSPECTIVE &amp; SYSTEM INSIGHTS</div>
+            <h2>6. Key Insights &amp; Engineering Takeaways</h2>
+            <p>
+                Evaluating large-scale execution traces from the Loghub OpenStack and Linux repositories highlighted several practical realities of diagnosing distributed software environments:
+            </p>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; margin: 20px 0 22px 0;">
+                <div style="background: #f8fbfa; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 18px 20px;">
+                    <h3 style="margin: 0 0 8px 0; font-size: 1.04rem; color: var(--primary);">1. Turning Noisy Telemetry into Structured Signals</h3>
+                    <p style="margin: 0; font-size: 0.92rem; color: var(--text);">
+                        Production logs are flooded with high-frequency status updates and dynamic runtime parameters such as IP addresses, timestamps, and request tokens. Applying syntax-tree clustering (<code>Drain</code>) alongside regex sanitization was critical for stripping away variable noise and distilling millions of raw text lines into quantifiable event templates.
+                    </p>
+                </div>
+
+                <div style="background: #f8fbfa; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 18px 20px;">
+                    <h3 style="margin: 0 0 8px 0; font-size: 1.04rem; color: var(--primary);">2. Distinguishing Routine Bursts from Service Degradation</h3>
+                    <p style="margin: 0; font-size: 0.92rem; color: var(--text);">
+                        Spikes in message volume do not automatically signify a system crash. Inspecting 1-minute interval distributions revealed that scheduled background jobs—such as periodic image-cache sweeps—generate predictable traffic surges. Modeling this normal operational rhythm is essential before flagging genuine outages or abnormal quiet gaps.
+                    </p>
+                </div>
+
+                <div style="background: #f8fbfa; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 18px 20px;">
+                    <h3 style="margin: 0 0 8px 0; font-size: 1.04rem; color: var(--primary);">3. Tracing Cascading Failures Across Subsystems</h3>
+                    <p style="margin: 0; font-size: 0.92rem; color: var(--text);">
+                        Cloud platforms decouple compute, networking, and hypervisor control into independent daemons (including <code>Nova</code>, <code>Neutron</code>, and <code>Libvirt</code>). When an instance fails to provision or terminate, symptoms ripple across multiple log streams; aligning timestamps and shared instance identifiers proved indispensable for reconstructing the true sequence of events.
+                    </p>
+                </div>
+
+                <div style="background: #f8fbfa; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 18px 20px;">
+                    <h3 style="margin: 0 0 8px 0; font-size: 1.04rem; color: var(--primary);">4. Observing Operating System Concepts in Production</h3>
+                    <p style="margin: 0; font-size: 0.92rem; color: var(--text);">
+                        Working directly with kernel and cloud traces grounded theoretical Operating Systems topics in tangible behavior. Mechanisms such as multi-process concurrency, I/O and lock contention, background daemon scheduling, and graceful error recovery manifest directly in the timing gaps and warning patterns captured in system logs.
+                    </p>
+                </div>
+            </div>
+
+            <div class="callout">
+                <strong>Core Lesson:</strong> Reliable root-cause diagnosis requires pairing automated template extraction with architectural awareness—transforming raw text dumps into verifiable operational evidence.
+            </div>
+        </section>
 
         <section class="report-section" id="team">
-            <div class="section-kicker">07 / TEAM DIVISION</div>
+            <div class="section-kicker">08 / TEAM DIVISION</div>
             <h2>6. Team Division of Labor（四週專案分工表）</h2>
             <p>
                 Summary of team responsibilities and weekly milestone deliverables across Weeks 1 through 4 for Topic 1 (System Log Analysis on OpenStack &amp; Linux):
