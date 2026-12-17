@@ -827,6 +827,12 @@
             </tr>
         </tbody>
     </table>
+        <p>
+  We conducted this benchmark to evaluate what types of session anomalies unsupervised and supervised machine learning models can capture when combining VM event count vectors with timing features, and to identify the best-performing model to serve as a baseline for future anomaly detection.
+</p>
+<p class="why-note">
+  <strong>Why this matters:</strong> Event counts alone can miss slow or bursty execution patterns, while timing features alone lack structural context of what happened in the session. Comparing unsupervised models (which need no labels and help spot novel or unexpected patterns) against supervised models (which leverage known anomalies for higher precision) lets us see what each approach catches and establishes a clear reference point before trying more complex architectures.
+</p>
 </div>
         </section>
 
